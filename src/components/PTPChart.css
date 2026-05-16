@@ -1,0 +1,212 @@
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--bg-dark);
+  border-radius: var(--radius-lg);
+  padding: 1rem 2rem 3rem 4rem; /* space for axes */
+  overflow: hidden;
+  user-select: none;
+}
+
+.chart-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+.chart-title h2 {
+  font-size: 1.5rem;
+  color: #ef4444; /* Red like image */
+}
+.chart-title h3 {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.chart-body {
+  position: relative;
+  width: 100%;
+  height: 600px;
+}
+
+/* Y Axis labels */
+.y-axis {
+  position: absolute;
+  left: -3rem;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  width: 3rem;
+  padding-bottom: 2rem; /* offset X axis height */
+}
+
+.y-axis-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transform: translateY(50%); /* Center on line */
+  text-align: right;
+  padding-right: 0.5rem;
+  height: 0;
+}
+
+/* Base grid layout */
+.grid-overlay {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.grid-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  border-left: 1px dashed rgba(255,255,255,0.1);
+  position: relative;
+}
+.grid-col:last-child {
+  border-right: 1px dashed rgba(255,255,255,0.1);
+}
+
+.grid-cell {
+  flex: 1;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  opacity: 0.8;
+  transition: all 0.2s;
+}
+
+.grid-cell:hover {
+  opacity: 1;
+  transform: scale(1.02);
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+.cell-content {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 0 0.5rem;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* Background colors for blocks based on column */
+.col-0 .cell-content { background: linear-gradient(135deg, #a3e635, #65a30d); }
+.col-1 .cell-content { background: linear-gradient(135deg, #60a5fa, #2563eb); color: white; }
+.col-2 .cell-content { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+.col-3 .cell-content { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: white; }
+.col-4 .cell-content { background: linear-gradient(135deg, #fcd34d, #d97706); }
+
+/* X axis line */
+.x-axis-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #f59e0b; /* Orange arrow base */
+}
+
+/* Y axis line */
+.y-axis-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: #f59e0b;
+}
+
+/* X Axis Labels under grid */
+.x-axis {
+  display: flex;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  margin-top: 1rem;
+}
+.x-axis-label {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.label-c0 { color: var(--col-life); }
+.label-c1 { color: var(--col-intellect); }
+.label-c2 { color: var(--col-material); }
+.label-c3 { color: var(--col-emotion); }
+.label-c4 { color: var(--col-karma); }
+
+/* SVG Layer for Drawing Lines */
+.svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Let hover events pass through to grid */
+}
+
+.employee-line {
+  fill: none;
+  stroke-width: 2; /* Actual pixels thanks to non-scaling-stroke */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0px 1px 3px rgba(0,0,0,0.4));
+  transition: all 0.3s;
+}
+
+.employee-line.highlight {
+  stroke-width: 3;
+  filter: drop-shadow(0px 0px 6px currentColor);
+}
+
+.cell-markers {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25% 0; /* Aligns dots at 25%, 50%, 75% from top = Cao, T.Bình, Thấp */
+  pointer-events: none;
+}
+
+.marker-dot {
+  width: 5px;
+  height: 5px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.employee-line.dim {
+  opacity: 0.2;
+}
+
+

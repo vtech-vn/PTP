@@ -1,0 +1,7 @@
+tunnel: 7f708515-ab39-4bfe-8d5a-e4ef9955b192 
+credentials-file: C:\Users\Admin\.cloudflared\7f708515-ab39-4bfe-8d5a-e4ef9955b192.json 
+ 
+ingress: 
+  - hostname: ptp.vtech-test.online 
+    service: http://localhost:5173 
+  - service: http_status:404
